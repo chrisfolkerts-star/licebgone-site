@@ -37,7 +37,7 @@ function arm(v){
  var hide=function(){v.hidden=true;box.classList.remove('playing');try{v.pause();}catch(e){}};
  v.addEventListener('error',hide);
  v.addEventListener('playing',function(){box.classList.add('playing');});
- var s=document.createElement('source');s.type='video/mp4';s.src=v.getAttribute('data-mp4');
+ var ph=v.getAttribute('data-mp4-phone'),s=document.createElement('source');s.type='video/mp4';s.src=(ph&&window.matchMedia&&window.matchMedia('(max-width:860px)').matches)?ph:v.getAttribute('data-mp4');
  s.addEventListener('error',hide);
  v.muted=true;v.appendChild(s);v.load();
 }
