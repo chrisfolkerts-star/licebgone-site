@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lice B Gone · One Gallon for Commercial Use</title>
+<meta name="description" content="Lice B Gone in the one-gallon size, for commercial and institutional use. $100 per gallon, $400 per case of four. Purchase order or invoice only.">
+<meta name="theme-color" content="#13302B">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"><script defer src="config.js"></script><script defer src="site.js"></script></head>
+<body>
+<a class="skip" href="#quote">Skip to the quote form</a>
+<header class="top"><a class="mark" href="#top" aria-label="Lice B Gone home"><span class="lice">Lice</span><span class="b"><i>B</i></span><span class="gone">Gone</span></a>
+<nav aria-label="Main"><a href="#buyers">Who we sell to</a><a href="#product">The product</a><a href="#how">How to buy</a><a href="#questions">Questions</a></nav>
+<a class="btn small" href="#quote">Get a quote</a></header>
+
+<main id="top">
+<section class="hero"><div class="hero-copy"><p class="eyebrow">Commercial use · One gallon</p>
+<h1>Lice B Gone for commercial use.</h1>
+<p class="lede">The one-gallon size, for commercial and institutional use, sold to organizations and the suppliers who serve them.</p>
+<!-- SLOT -->
+<p class="price"><span class="amount" data-price>$100</span><span class="per">per gallon · <span data-case>$400</span> per case of four</span></p>
+<div class="cta"><a class="btn" href="#quote">Request a quote</a></div>
+<ul class="points"><li>For commercial and institutional buyers</li><li>Purchase order or invoice only</li><li>Four gallons to a case</li></ul></div>
+<div class="hero-art"><div class="halo" aria-hidden="true"></div><div class="floor" aria-hidden="true"></div>
+<img data-photo src="img/name-and-size.svg" width="600" height="600" alt="Lice B Gone. One gallon, 128 fl oz. Four to a case."></div></section>
+
+<section id="buyers" class="band"><h2>Who we sell to</h2>
+<ul class="tiles"><li><b>Schools</b>District and campus purchasing</li><li><b>Camps</b>Operations and purchasing</li><li><b>Childcare</b>Centers and group purchasing</li><li><b>Senior living</b>Community and group purchasing</li><li><b>Shelters</b>Program and operations buyers</li><li><b>Correctional facilities</b>Agency and facility purchasing</li><li><b>Distributors</b>Janitorial and healthcare supply houses</li></ul>
+<p class="note">Buying for an organization? Tell us what you need and we will reply by email with a written quote. Distributors: ask about distributor pricing.</p></section>
+
+<section id="product" class="band alt"><h2>The product</h2>
+<div class="cards"><article><h3>Commercial size</h3><p>One US gallon (128 fl oz, 3.78 L), packed four gallons to a case. Sold to organizations, not households. 5-gallon pails: available on request — ask for a quote.</p></article>
+<article><h3>Price</h3><p><strong data-price>$100</strong> per gallon. A case of four: <strong data-case>$400</strong>. Distributors: ask about distributor pricing.</p></article>
+<article><h3>Purchase order or invoice</h3><p>Nothing is charged on this site. You get a written quote by email first, then an invoice.</p></article></div></section>
+
+<section id="how" class="band"><h2>How to buy</h2>
+<ol class="steps"><li><strong>Tell us how many gallons.</strong> Use the form below. It takes a minute.</li><li><strong>We reply by email with a written quote.</strong> It shows your total and your shipping terms.</li><li><strong>We confirm availability and timing.</strong> Both are in your written quote. Gallons are packed four to a case.</li></ol>
+<p class="note">A quote is not an order. We confirm in writing before anything ships.</p></section>
+
+<section id="quote" class="band order"><h2>Request a quote</h2>
+<form id="quote-form" novalidate>
+<div class="row two"><label>How many gallons (cases of 4)<input name="gallons" type="number" min="4" max="2000" step="4" value="4" inputmode="numeric" required></label>
+<div class="total" aria-live="polite"><span>Product total</span><strong id="total">$400</strong><small id="total-note">1 case of four. Shipping terms are in your written quote.</small></div></div>
+<div class="row two"><label>Your name<input name="name" autocomplete="name" required></label><label>Organization<input name="org" autocomplete="organization"></label></div>
+<div class="row two"><label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label><label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label></div>
+<label>Shipping city, state and ZIP<input name="ship" autocomplete="off" required></label>
+<fieldset><legend>How would you like to pay?</legend><label class="pick"><input type="radio" name="pay" value="Purchase order" checked> Purchase order</label><label class="pick"><input type="radio" name="pay" value="Invoice"> Invoice</label></fieldset>
+<label>Anything else we should know (optional, for example 5-gallon pails or distributor pricing)<textarea name="notes" rows="3"></textarea></label>
+<p class="error" id="form-error" role="alert" hidden></p>
+<button class="btn" type="submit" id="send">Write my request</button>
+<p class="fine" id="form-fine">This opens your own email app with your request written out, addressed to <a data-mail="quote">quote address</a> with a copy to <a data-mail="info">questions address</a>. You press send there. Nothing is charged here. We reply by email with a written quote. We use these details only to answer your request. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+</form>
+<div class="sent" id="sent" hidden><h3>Your request is written.</h3>
+<p>Your email app should have opened with it. Press send there. If it did not open, use a button below, or copy the text into an email yourself.</p>
+<p><strong>To:</strong> <span id="sent-to"></span><br><strong>Cc:</strong> <span id="sent-cc"></span><br><strong>Subject:</strong> <span id="sent-subject"></span></p>
+<pre id="sent-body"></pre>
+<p><a class="btn" id="open-mail" href="#quote">Open my email app</a> <button class="btn ghost" type="button" id="copy-req">Copy the request</button> <button class="btn ghost" type="button" id="edit-req">Change something</button></p></div></section>
+
+<section id="questions" class="band alt"><h2>Questions</h2>
+<details><summary>Is this for home use?</summary><p>This is the one-gallon size for commercial and institutional use, sold to organizations rather than households.</p></details>
+<details><summary>What sizes do you offer?</summary><p>The one-gallon size, four gallons to a case. 5-gallon pails: available on request — ask for a quote.</p></details>
+<details><summary>Can we pay by purchase order?</summary><p>Yes. Choose “Purchase order” on the form and we will send a quote your purchasing office can use.</p></details>
+<details><summary>Can we pay by card?</summary><p>No. Not on this site. We take purchase orders and invoices only.</p></details>
+<details><summary>How long does it take?</summary><p>We confirm availability and timing in your written quote.</p></details>
+<details><summary>Do you sell to distributors?</summary><p>Yes. Ask about distributor pricing: email <a data-mail="quote">quote address</a> for a quote.</p></details>
+<details><summary>How do I reach you?</summary><p>For quotes, email <a data-mail="quote">quote address</a>. For anything else, email <a data-mail="info">questions address</a>. Phone: <a data-tel data-fill="sellerPhone"></a>.</p></details></section>
+</main>
+
+<footer><p class="mark foot"><span class="lice">Lice</span><span class="b"><i>B</i></span><span class="gone">Gone</span></p>
+<p>Quotes: <a data-mail="quote">quote address</a> · Questions: <a data-mail="info">questions address</a> · Phone: <a data-tel data-fill="sellerPhone"></a></p>
+<p><span data-fill="sellerAddress"></span></p>
+<p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms of sale</a></p>
+<p class="fine">© <span data-year>2026</span> <span data-fill="sellerName"></span>.</p></footer>
+</body></html>
