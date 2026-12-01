@@ -8,7 +8,7 @@ window.LBG = {
 
   sellerName: 'Luke Alan Rompel, doing business as Lice B Gone',
   sellerAddress: '6151 Saxtown Rd, Millstadt, IL 62223',
-  sellerPhone: '618-504-5111',
+  sellerPhone: '618-604-5111',
   sellerState: 'Illinois',              // governing law in the terms
   liveDate: '1 December 2026',          // "Last updated" on privacy and terms
 
