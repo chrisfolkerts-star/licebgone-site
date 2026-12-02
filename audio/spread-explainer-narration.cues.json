@@ -1,0 +1,51 @@
+{
+ "total_s": 59.5,
+ "note": "Interim narration (not Luke, not Jim). Step i shows at start; hold_ms replaces the 5200/9000 ms timer when narration plays.",
+ "cues": [
+  {
+   "step": 1,
+   "label": "Day 0",
+   "start": 0.0,
+   "voice_start": 0.4,
+   "voice_end": 9.61,
+   "hold_ms": 10800,
+   "text": "Day zero. One head, and no itch yet. The first time, the itch can take four to six weeks to start. Some people never notice."
+  },
+  {
+   "step": 2,
+   "label": "Week 1",
+   "start": 10.8,
+   "voice_start": 11.2,
+   "voice_end": 16.65,
+   "hold_ms": 7100,
+   "text": "Week one. An adult lays about six eggs a day. They hatch in about a week."
+  },
+  {
+   "step": 3,
+   "label": "Week 2",
+   "start": 17.9,
+   "voice_start": 18.3,
+   "voice_end": 25.23,
+   "hold_ms": 8500,
+   "text": "Week two. Lice crawl from one person to someone close. They can't hop, and they can't fly."
+  },
+  {
+   "step": 4,
+   "label": "Week 3",
+   "start": 26.4,
+   "voice_start": 26.8,
+   "voice_end": 38.24,
+   "hold_ms": 13000,
+   "text": "Week three. A new generation. Young lice become adults in about one to two weeks. Left alone, the cycle repeats about every three weeks."
+  },
+  {
+   "step": 5,
+   "label": "Weeks 4 to 6",
+   "start": 39.4,
+   "voice_start": 39.8,
+   "voice_end": 57.54,
+   "hold_ms": 20100,
+   "text": "Weeks four to six. Someone finally itches. By then, lice have likely been there four to six weeks. So check the people that person lives and sleeps near. Where people live together, watch the group for three weeks. One full life cycle."
+  }
+ ]
+}
