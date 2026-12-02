@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Lice Spread</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Head-to-head contact is the main route. Shared hats and brushes are a minor one. And lice crawl: they don't jump or fly.">
+<style>
+:root{--pine:#13302B;--pine2:#1D433B;--parch:#F6F1E7;--oat:#E8DFCC;--oat2:#DDD1B8;--brass:#B08A3E;--brass-l:#D9BE85;--brass-d:#8E6D2E;--ink:#1C1A17;--terra:#C9573A;--terra-d:#A8432A;--terra-l:#E8B9A6;--muted:#5B554B;--line:#D9CDB4;--card:#FBF8F1}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--parch);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;color:var(--pine);line-height:1.12;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(1.75rem,5vw,2.6rem)}
+h2{font-size:1.25rem;margin:0 0 10px}
+a{color:var(--pine)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 48px}
+.kicker{font:600 .75rem/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-d);margin:0 0 10px}
+.kicker a{color:inherit}
+.lede{color:var(--muted);max-width:62ch;margin:10px 0 20px}
+.stage{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(19,48,43,.5)}
+.stage-title{display:none}
+.stage svg{display:block;width:100%;height:auto}
+.stage svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.stage svg .serif{font-family:Georgia,"Times New Roman",serif}
+.caps{display:grid;padding:14px 18px 16px;background:var(--pine);color:var(--parch)}
+.cap{grid-area:1/1;margin:0;opacity:0;animation-duration:var(--D);animation-timing-function:linear;animation-iteration-count:infinite;animation-fill-mode:both}
+.cap b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:1.12em;font-weight:600;color:#fff;line-height:1.3}
+.cap span{display:block;font-size:.9em;color:#EADFC8;margin-top:5px;line-height:1.45}
+.cap i{font-style:normal;color:var(--brass-l)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);background:var(--oat)}
+.controls button{font:inherit;font-size:.9rem;font-weight:600;color:var(--pine);background:var(--parch);border:1.5px solid var(--pine);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px;min-width:40px}
+.controls button:hover{background:#fff}
+.controls button[aria-pressed="true"]{background:var(--pine);color:var(--parch)}
+.controls .lbl{font-size:.85rem;color:var(--muted);margin:0 2px 0 6px}
+.transcript{margin-top:28px}
+.transcript ol{padding-left:1.4em;margin:0}
+.transcript li{margin:0 0 .75em;max-width:70ch}
+.transcript li b{color:var(--pine)}
+.sources{font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);margin-top:28px;padding-top:14px}
+.sources ul{padding-left:1.2em;margin:6px 0 0}
+.sources a{word-break:break-word}
+.note{font-size:.85rem;color:var(--muted)}
+/* caption windows: 4 x 25% */
+@keyframes w4a{0%{opacity:1}23.5%{opacity:1}25%,100%{opacity:0}}
+@keyframes w4b{0%,25%{opacity:0}26.5%,48.5%{opacity:1}50%,100%{opacity:0}}
+@keyframes w4c{0%,50%{opacity:0}51.5%,73.5%{opacity:1}75%,100%{opacity:0}}
+@keyframes w4d{0%,75%{opacity:0}76.5%,98.5%{opacity:1}100%{opacity:0}}
+/* caption windows: 5 x 20% */
+@keyframes w5a{0%{opacity:1}18.5%{opacity:1}20%,100%{opacity:0}}
+@keyframes w5b{0%,20%{opacity:0}21.5%,38.5%{opacity:1}40%,100%{opacity:0}}
+@keyframes w5c{0%,40%{opacity:0}41.5%,58.5%{opacity:1}60%,100%{opacity:0}}
+@keyframes w5d{0%,60%{opacity:0}61.5%,78.5%{opacity:1}80%,100%{opacity:0}}
+@keyframes w5e{0%,80%{opacity:0}81.5%,98.5%{opacity:1}100%{opacity:0}}
+.loop{animation-duration:var(--D);animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-fill-mode:both}
+/* Reduced motion: nothing moves on its own. The step buttons show each stage as a still. */
+@media (prefers-reduced-motion:reduce){.stage *{animation-play-state:paused!important}}
+/* Capture mode (?capture=1): stage only, fills the viewport, for MP4 rendering */
+.capture body{overflow:hidden}
+.capture .wrap{max-width:none;padding:0;margin:0}
+.capture .wrap>:not(.stage){display:none}
+.capture .stage{height:100vh;display:flex;flex-direction:column;border:0;border-radius:0;box-shadow:none}
+.capture .stage-title{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 24px 4px;font:600 26px/1.2 Georgia,"Times New Roman",serif;color:var(--pine)}
+.capture .stage-title small{font:600 13px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-d)}
+.capture .stage svg{flex:1 1 auto;min-height:0;height:100%;overflow:visible}
+.capture .controls{display:none}
+.capture .caps{position:relative;z-index:1;font-size:22px;padding:16px 28px 20px}
+.capture.sq .caps{font-size:21px;padding:14px 22px 18px}
+.capture.sq .stage-title{font-size:22px;flex-direction:column;gap:4px}
+
+.stage{--D:24s}
+
+.m2-figs{animation-name:m2figs}
+@keyframes m2figs{0%{opacity:0}2%,48.5%{opacity:1}51%,100%{opacity:0}}
+.m2-fl{animation-name:m2fl}.m2-fr{animation-name:m2fr}
+@keyframes m2fl{0%{transform:rotate(0deg)}6.25%,25%{transform:rotate(10deg)}29.2%,100%{transform:rotate(0deg)}}
+@keyframes m2fr{0%{transform:rotate(0deg)}6.25%,25%{transform:rotate(-10deg)}29.2%,100%{transform:rotate(0deg)}}
+.m2-glow{transform-box:fill-box;transform-origin:center;animation-name:m2glow}
+@keyframes m2glow{0%,7%{opacity:0;transform:scale(.5)}11%{opacity:.55;transform:scale(1)}15%{opacity:.25;transform:scale(.9)}19%{opacity:.55;transform:scale(1)}24%,100%{opacity:0;transform:scale(.9)}}
+.m2-lp{animation-name:m2lp;animation-timing-function:linear}
+@keyframes m2lp{
+0%,5.5%{transform:translate(452px,250px) rotate(70deg);opacity:0}
+6.25%{transform:translate(452px,250px) rotate(70deg);opacity:1}
+10.4%{transform:translate(466px,258px) rotate(80deg)}
+14.6%{transform:translate(482px,264px) rotate(90deg)}
+18.75%{transform:translate(503px,256px) rotate(100deg)}
+22.9%,25%{transform:translate(514px,250px) rotate(90deg)}
+29.2%{transform:translate(549px,247px) rotate(90deg)}
+37.5%{transform:translate(566px,232px) rotate(30deg)}
+45%{transform:translate(560px,240px) rotate(-20deg);opacity:1}
+48.5%,100%{transform:translate(560px,240px) rotate(-20deg);opacity:0}}
+.m2-arc{animation-name:m2arc}
+@keyframes m2arc{0%,30%{opacity:0}33%,47%{opacity:1}49.5%,100%{opacity:0}}
+.m2-x{transform-box:fill-box;transform-origin:center;animation-name:m2x}
+@keyframes m2x{0%,34.5%{opacity:0;transform:scale(.3)}37%{opacity:1;transform:scale(1.15)}38.5%,47%{opacity:1;transform:scale(1)}49.5%,100%{opacity:0;transform:scale(1)}}
+.m2-lab1{animation-name:m2lab1}
+@keyframes m2lab1{0%,5%{opacity:0}8%,24%{opacity:1}27%,100%{opacity:0}}
+.m2-b1{animation-name:m2b1}
+@keyframes m2b1{0%,51%{opacity:0}53.5%,73.5%{opacity:1}75.5%,100%{opacity:0}}
+.m2-bar{transform-box:fill-box;transform-origin:left center;animation-name:m2bar}
+@keyframes m2bar{0%,53%{transform:scaleX(0)}58%,100%{transform:scaleX(1)}}
+.m2-dash{animation-name:m2dash}
+@keyframes m2dash{0%,58%{opacity:0}61%,100%{opacity:1}}
+.m2-b2{animation-name:m2b2}
+@keyframes m2b2{0%,75.5%{opacity:0}78%,97.5%{opacity:1}99.5%,100%{opacity:0}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#transcript">Skip to the text version</a>
+<main class="wrap">
+<p class="kicker"><a href="../index.html#spread" target="_top">Head lice education</a> · Module 2 of 3</p>
+<h1>How lice spread</h1>
+<p class="lede">Head-to-head contact is the main route. Shared hats and brushes are a minor one. And lice crawl: they don't jump or fly.</p>
+<figure class="stage" aria-label="Animated explainer, about 24 seconds, loops. Captions below the picture; full text version further down the page.">
+<div class="stage-title" aria-hidden="true"><span>How head lice spread</span><small>Head lice education</small></div>
+<svg viewBox="0 0 960 540" role="img" aria-labelledby="m2t m2d">
+<title id="m2t">How head lice spread</title>
+<desc id="m2d">Two people, seen from behind, lean their heads together. A small louse crawls across where their hair touches, from one head to the other. A dashed arc between the heads is crossed out: lice do not hop, jump or fly. A chart then shows head-to-head contact as the main route, with a thick bar, and shared hats, brushes, combs and towels as a much less common route, with a thin dashed line. Last, three cards: pets do not get or spread human head lice, spread in pools is unlikely, and lice cannot jump or fly.</desc>
+<defs><g id="louse" transform="scale(1.3)">
+ <g fill="none" stroke="#1D433B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-5 -7 L-13 -12 L-17 -18 M-6 -3 L-15 -3 L-20 -7 M-5 2 L-14 7 L-18 13 M5 -7 L13 -12 L17 -18 M6 -3 L15 -3 L20 -7 M5 2 L14 7 L18 13"/>
+  <path d="M-2 -18 L-5 -24 M2 -18 L5 -24" stroke-width="1.6"/>
+ </g>
+ <ellipse cx="0" cy="-15.5" rx="4.2" ry="3.6" fill="#9A7633"/>
+ <ellipse cx="0" cy="-7" rx="6.5" ry="5.4" fill="#B08A3E"/>
+ <ellipse cx="0" cy="7" rx="9" ry="12" fill="#C39A4C" stroke="#8E6D2E" stroke-width="1.2"/>
+ <path d="M-7 3 Q0 5 7 3 M-7.5 9 Q0 11 7.5 9 M-6 14.5 Q0 16.5 6 14.5" fill="none" stroke="#8E6D2E" stroke-width="1" opacity=".55"/>
+</g>
+<radialGradient id="m2bg" gradientUnits="userSpaceOnUse" cx="480" cy="108" r="860"><stop offset="0" stop-color="#FBF8F1"/><stop offset="1" stop-color="#EFE6D3"/></radialGradient>
+</defs>
+<rect x="-1000" y="-1000" width="2960" height="2540" fill="url(#m2bg)"/>
+
+<g class="m2-figs loop">
+ <rect x="-1000" y="470" width="2960" height="1070" fill="#E2D6BE"/>
+ <g transform="translate(390 470)"><g class="m2-fl loop">
+  <rect x="-15" y="-150" width="30" height="50" rx="8" fill="#B98A6A"/>
+  <path d="M-88 0 C-88 -62 -62 -112 0 -114 C62 -112 88 -62 88 0 Z" fill="#1D433B"/>
+  <circle cx="0" cy="-200" r="64" fill="#3B2A1E"/>
+  <path d="M-38 -238 Q-6 -262 30 -244 M-48 -206 Q-20 -232 18 -222 M-30 -172 Q0 -190 40 -184" fill="none" stroke="#6B4A2E" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+ </g></g><g transform="translate(570 470)"><g class="m2-fr loop">
+  <rect x="-15" y="-150" width="30" height="50" rx="8" fill="#8A6248"/>
+  <path d="M-88 0 C-88 -62 -62 -112 0 -114 C62 -112 88 -62 88 0 Z" fill="#C9573A"/>
+  <circle cx="0" cy="-200" r="64" fill="#7A4A28"/>
+  <path d="M-38 -238 Q-6 -262 30 -244 M-48 -206 Q-20 -232 18 -222 M-30 -172 Q0 -190 40 -184" fill="none" stroke="#A9783F" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+ </g></g>
+ <circle class="m2-glow loop" cx="480" cy="266" r="34" fill="#D9BE85"/>
+ <g class="m2-lp loop"><g transform="scale(.55)"><use href="#louse"/></g></g>
+ <path class="m2-arc loop" d="M548 214 Q480 96 412 214" fill="none" stroke="#A8432A" stroke-width="4" stroke-dasharray="9 11" stroke-linecap="round"/>
+ <g class="m2-x loop" stroke="#C9573A" stroke-width="8" stroke-linecap="round"><path d="M465 140 L495 170 M495 140 L465 170"/></g>
+ <text class="m2-arc loop serif" x="480" y="92" font-size="30" font-weight="600" fill="#A8432A" text-anchor="middle">no hopping, jumping or flying</text>
+ <text class="m2-arc loop" x="480" y="514" font-size="20" fill="#5B554B" text-anchor="middle">They crawl, and can crawl quickly through hair (MDH)</text>
+ <text class="m2-lab1 loop" x="480" y="514" font-size="20" fill="#5B554B" text-anchor="middle">Hair-to-hair contact</text>
+</g>
+
+<g class="m2-b1 loop">
+ <text class="serif" x="60" y="92" font-size="32" font-weight="600" fill="#13302B">Two routes: one main, one much less common</text>
+ <circle cx="140" cy="176" r="28" fill="#3B2A1E"/><circle cx="188" cy="176" r="28" fill="#7A4A28"/>
+ <rect class="m2-bar loop" x="250" y="166" width="230" height="22" rx="11" fill="#1D433B"/>
+ <text class="serif" x="508" y="176" font-size="30" font-weight="600" fill="#13302B">Head-to-head contact</text>
+ <text x="508" y="206" font-size="21" fill="#5B554B">the main route (CDC, AAP)</text>
+ 
+<g transform="translate(128 304)"><path d="M-28 10 H28 Q24 3 15 1 C15 -22 -15 -22 -15 1 Q-24 3 -28 10 Z" fill="#C9573A"/><rect x="-15" y="-4" width="30" height="5" fill="#A8432A"/></g>
+<g transform="translate(196 304) rotate(-30)"><rect x="-6" y="-2" width="12" height="40" rx="6" fill="#8E6D2E"/><rect x="-14" y="-26" width="28" height="26" rx="8" fill="#B08A3E"/><path d="M-9 -26 V-34 M-3 -26 V-35 M3 -26 V-35 M9 -26 V-34" stroke="#5B554B" stroke-width="2" stroke-linecap="round"/></g>
+<g transform="translate(128 358)"><rect x="-26" y="-8" width="52" height="9" rx="3" fill="#1D433B"/><path d="M-22 1 V12 M-15 1 V12 M-8 1 V12 M-1 1 V12 M6 1 V12 M13 1 V12 M20 1 V12" stroke="#1D433B" stroke-width="2.5" stroke-linecap="round"/></g>
+<g transform="translate(196 358)"><path d="M-30 -14 Q0 -20 30 -14 Q34 0 30 14 Q0 20 -30 14 Q-34 0 -30 -14 Z" fill="#E8DFCC" stroke="#B08A3E" stroke-width="2"/></g>
+
+ <path class="m2-dash loop" d="M250 331 H480" stroke="#B08A3E" stroke-width="4" stroke-dasharray="6 12" stroke-linecap="round"/>
+ <text class="serif" x="508" y="318" font-size="27" font-weight="600" fill="#13302B">Shared hats, brushes,</text>
+ <text class="serif" x="508" y="350" font-size="27" font-weight="600" fill="#13302B">combs and towels</text>
+ <text x="508" y="380" font-size="21" fill="#5B554B">much less common (CDC, AAP)</text>
+ <text x="60" y="470" font-size="21" fill="#5B554B">Lice found on combs are likely to be injured or dead (AAP).</text>
+</g>
+
+<g class="m2-b2 loop">
+ <text class="serif" x="480" y="92" font-size="32" font-weight="600" fill="#13302B" text-anchor="middle">What doesn't spread head lice</text>
+ <g transform="translate(70 140)">
+  <rect width="250" height="270" rx="16" fill="#FBF8F1" stroke="#D9CDB4" stroke-width="2"/>
+  <g transform="translate(125 70)" fill="#B08A3E"><ellipse cx="0" cy="12" rx="20" ry="16"/><ellipse cx="-22" cy="-10" rx="8" ry="10"/><ellipse cx="-8" cy="-22" rx="8" ry="10"/><ellipse cx="8" cy="-22" rx="8" ry="10"/><ellipse cx="22" cy="-10" rx="8" ry="10"/></g>
+  <text class="serif" x="125" y="160" font-size="30" font-weight="600" fill="#13302B" text-anchor="middle">Pets</text>
+  <text x="125" y="194" font-size="20" fill="#5B554B" text-anchor="middle">don't get or spread</text>
+  <text x="125" y="220" font-size="20" fill="#5B554B" text-anchor="middle">human head lice</text>
+ </g>
+ <g transform="translate(355 140)">
+  <rect width="250" height="270" rx="16" fill="#FBF8F1" stroke="#D9CDB4" stroke-width="2"/>
+  <g transform="translate(125 70)" fill="none" stroke="#1D433B" stroke-width="6" stroke-linecap="round"><path d="M-42 -14 q10.5 -12 21 0 t21 0 t21 0 t21 0"/><path d="M-42 8 q10.5 -12 21 0 t21 0 t21 0 t21 0"/><path d="M-42 30 q10.5 -12 21 0 t21 0 t21 0 t21 0"/></g>
+  <text class="serif" x="125" y="160" font-size="30" font-weight="600" fill="#13302B" text-anchor="middle">Pools</text>
+  <text x="125" y="194" font-size="20" fill="#5B554B" text-anchor="middle">spread in swimming</text>
+  <text x="125" y="220" font-size="20" fill="#5B554B" text-anchor="middle">pools is unlikely</text>
+ </g>
+ <g transform="translate(640 140)">
+  <rect width="250" height="270" rx="16" fill="#FBF8F1" stroke="#D9CDB4" stroke-width="2"/>
+  <path d="M75 92 Q125 20 175 92" fill="none" stroke="#A8432A" stroke-width="4" stroke-dasharray="8 9" stroke-linecap="round"/>
+  <g stroke="#C9573A" stroke-width="7" stroke-linecap="round"><path d="M113 44 L137 68 M137 44 L113 68"/></g>
+  <text class="serif" x="125" y="160" font-size="30" font-weight="600" fill="#13302B" text-anchor="middle">Jumping</text>
+  <text x="125" y="194" font-size="20" fill="#5B554B" text-anchor="middle">lice can't hop, jump</text>
+  <text x="125" y="220" font-size="20" fill="#5B554B" text-anchor="middle">or fly: they crawl</text>
+ </g>
+ <text x="480" y="462" font-size="21" fill="#5B554B" text-anchor="middle">So the focus is on the head, and on less head-to-head contact (AAP).</text>
+</g>
+</svg>
+<div class="caps" aria-hidden="true">
+<p class="cap" style="animation-name:w4a"><b>Main route: head-to-head contact</b><span>Head lice spread mainly through direct contact with the hair of someone who has lice. That contact is common when children play at school or at home. <i>CDC · AAP</i></span></p>
+<p class="cap" style="animation-name:w4b"><b>Lice crawl. They can't hop, jump or fly.</b><span>They have no wings, but they can crawl quickly through hair. <i>CDC · AAP · MDH</i></span></p>
+<p class="cap" style="animation-name:w4c"><b>Shared items: possible, much less common</b><span>Hats, scarves, brushes, combs and towels are less common routes. AAP: spread through belongings is “much less likely to occur.” <i>CDC · AAP</i></span></p>
+<p class="cap" style="animation-name:w4d"><b>What doesn't spread head lice</b><span>Pets don't get or spread human head lice, and spread in swimming pools is unlikely. The focus is the head. <i>CDC · AAP</i></span></p>
+</div>
+<div class="controls">
+<button type="button" class="pp" aria-pressed="false">Pause</button>
+<span class="lbl" id="steplbl">Stages:</span>
+<button type="button" data-t="4000" aria-pressed="false" aria-label="Show stage 1: Head-to-head contact">1</button><button type="button" data-t="10000" aria-pressed="false" aria-label="Show stage 2: Lice crawl">2</button><button type="button" data-t="16000" aria-pressed="false" aria-label="Show stage 3: Shared items">3</button><button type="button" data-t="22000" aria-pressed="false" aria-label="Show stage 4: What doesn't spread lice">4</button>
+</div>
+</figure>
+<section class="transcript" id="transcript">
+<h2>Text version</h2>
+<ol><li><b>Head-to-head contact is the main route.</b> Head lice spread mainly through direct contact with the hair of a person who has lice (CDC). The AAP says that in most cases spread happens through direct hair contact, most often head-to-head. This contact is common among children playing at places like school or home (CDC).</li><li><b>Lice crawl.</b> They cannot hop, jump or fly (CDC; AAP). They have no wings, but they can crawl or run quickly through hair (MDH).</li><li><b>Shared items are a much less common route.</b> Less common routes are shared hats, scarves, combs, brushes and towels (CDC). The AAP says spread through belongings is “much less likely to occur,” and lice found on combs are likely to be injured or dead.</li><li><b>What doesn't spread head lice.</b> Pets: animals do not get or spread human head lice (CDC; AAP). Swimming pools: spread there is unlikely (CDC). The AAP concludes that control should focus mainly on reducing the lice on a person's head and the chances of head-to-head contact.</li></ol>
+</section>
+
+<footer class="sources">
+<strong>Sources</strong> (general head lice education; this page says nothing about any product)
+<ul><li><a href="https://www.cdc.gov/lice/about/head-lice.html">CDC, About Head Lice</a></li><li><a href="https://www.cdc.gov/lice/about/index.html">CDC, About Lice</a></li><li><a href="https://doi.org/10.1542/peds.2022-059282">Nolt D, et al. Head Lice. Pediatrics 2022;150(4):e2022059282 (AAP clinical report)</a></li><li><a href="https://www.health.state.mn.us/diseases/headlice/headlice.html">Minnesota Department of Health, Head Lice</a></li></ul>
+<p class="note">Illustrations are stylised and not to scale.</p>
+</footer>
+</main>
+<script>
+(function(){
+  var root=document.documentElement, q=new URLSearchParams(location.search);
+  var capture=q.has('capture');
+  if(capture){root.classList.add('capture'); if(innerWidth/innerHeight<1.3) root.classList.add('sq');}
+  var stage=document.querySelector('.stage'); if(!stage) return;
+  function anims(){return stage.getAnimations?stage.getAnimations({subtree:true}):[];}
+  // Used by the MP4 renderer: freeze every animation at t milliseconds.
+  window.__seek=function(t){document.getAnimations().forEach(function(a){a.pause();a.currentTime=t;});};
+  if(capture) return;
+  var pp=stage.querySelector('.pp'), steps=stage.querySelectorAll('[data-t]');
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mark(btn){steps.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});}
+  function setPaused(p){
+    anims().forEach(function(a){p?a.pause():a.play();});
+    pp.textContent=p?'Play':'Pause'; pp.setAttribute('aria-pressed',p?'true':'false');
+    if(!p) mark(null);
+  }
+  pp.addEventListener('click',function(){setPaused(pp.getAttribute('aria-pressed')!=='true');});
+  steps.forEach(function(b){b.addEventListener('click',function(){
+    var t=+b.getAttribute('data-t'); anims().forEach(function(a){a.pause();a.currentTime=t;});
+    pp.textContent='Play'; pp.setAttribute('aria-pressed','true'); mark(b);
+  });});
+  // Reduced motion: start on a still of stage 1 instead of playing.
+  if(rm&&steps[0]){steps[0].click();}
+})();
+</script>
+</body>
+</html>
