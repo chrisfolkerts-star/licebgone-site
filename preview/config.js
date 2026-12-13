@@ -1,6 +1,6 @@
 /* Site settings. Edit here, not in the pages. */
 window.LBG = {
-  price: 100,            // US dollars per one-gallon jug
+  price: 99.95,          // US dollars per one-gallon jug
   caseSize: 4,           // gallons per case
 
   quoteEmail: 'sales@licebgone.com',   // quote requests go here
@@ -10,7 +10,7 @@ window.LBG = {
   sellerAddress: '6151 Saxtown Rd, Millstadt, IL 62223',
   sellerPhone: '618-604-5111',
   sellerState: 'Illinois',              // governing law in the terms
-  liveDate: '1 December 2026',          // "Last updated" on privacy and terms
+  liveDate: '12 December 2026',         // "Last updated" on privacy and terms
 
   photo: 'img/name-and-size.svg'
 };

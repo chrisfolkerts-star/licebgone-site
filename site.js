@@ -1,9 +1,9 @@
 (function(){
 'use strict';
-var C=window.LBG||{},price=Number(C.price)||100,caseSize=Number(C.caseSize)||4;
+var C=window.LBG||{},price=Number(C.price)||99.95,caseSize=Number(C.caseSize)||4;
 var isSet=function(v){return !!v&&!/PLACEHOLDER|example\.invalid/i.test(v);};
 var email=C.quoteEmail||'',info=C.infoEmail||'';
-var money=function(n){var d=n%1?2:0;return '$'+n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
+var money=function(n){n=Math.round(n*100)/100;var d=n%1?2:0;return '$'+n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:2});};
 var $=function(id){return document.getElementById(id);};
 var all=function(sel,fn){Array.prototype.forEach.call(document.querySelectorAll(sel),fn);};
 var missing=[];
@@ -42,7 +42,7 @@ var form=$('quote-form');if(!form)return;
 var gallons=form.elements.gallons;
 function count(){var n=Math.floor(Number(gallons.value));return n>=4&&n<=2000&&n%4===0?n:0;}
 function total(){var n=count();$('total').textContent=n?money(n*price):'—';var cases=Math.floor(n/caseSize),loose=n%caseSize;
- $('total-note').textContent=n?((cases?cases+(cases===1?' case of four':' cases of four'):'')+(cases&&loose?' and ':'')+(loose?loose+(loose===1?' single gallon':' single gallons'):'')+'. Shipping terms are in your written quote.'):'Enter gallons in cases of 4 (4, 8, 12 …).';}
+ $('total-note').textContent=n?((cases?cases+(cases===1?' case of four':' cases of four'):'')+(cases&&loose?' and ':'')+(loose?loose+(loose===1?' single gallon':' single gallons'):'')+'. Plus shipping, shown in your written quote.'):'Enter gallons in cases of 4 (4, 8, 12 …).';}
 gallons.addEventListener('input',total);total();
 function fail(text,field){var e=$('form-error');e.textContent=text;e.hidden=false;if(field)field.focus();}
 
@@ -54,7 +54,7 @@ form.addEventListener('submit',function(ev){
  if(!f.ship.value.trim())return fail('Please add the shipping city, state and ZIP so we can prepare your quote.',f.ship);
  var pay=form.querySelector('input[name="pay"]:checked').value;
  var subject='Lice B Gone quote request: '+n+(n===1?' gallon':' gallons');
- var lines=['Quote request','','Gallons: '+n,'Product total: '+money(n*price)+' ('+money(price)+' each)','Payment: '+pay,'Name: '+f.name.value.trim(),'Organization: '+(f.org.value.trim()||'-'),'Email: '+f.email.value.trim(),'Phone: '+(f.phone.value.trim()||'-'),'Ship to: '+f.ship.value.trim(),'Notes: '+(f.notes.value.trim()||'-')];
+ var lines=['Quote request','','Gallons: '+n,'Product total: '+money(n*price)+' ('+money(price)+' each), plus shipping','Payment: '+pay,'Name: '+f.name.value.trim(),'Organization: '+(f.org.value.trim()||'-'),'Email: '+f.email.value.trim(),'Phone: '+(f.phone.value.trim()||'-'),'Ship to: '+f.ship.value.trim(),'Notes: '+(f.notes.value.trim()||'-')];
  var body=lines.join('\n');
  // To the quote address, with the questions address copied (1 Dec 2026).
  var href='mailto:'+email+'?'+(isSet(info)?'cc='+encodeURIComponent(info)+'&':'')+'subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
